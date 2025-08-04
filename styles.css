@@ -1,0 +1,130 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* UI Panel */
+.ui {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #0ff;
+}
+
+.ui h1 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.controls button {
+  padding: 5px 10px;
+  border: none;
+  background: #0ff;
+  color: #000;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.controls button:disabled {
+  background: #444;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.controls button:hover:not(:disabled) {
+  background: #0cf;
+}
+
+/* Score */
+.score {
+  font-size: 16px;
+  color: #0ff;
+  font-weight: bold;
+}
+
+/* Game Area */
+#gameArea {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Balls */
+.ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #0ff, #00f);
+  box-shadow: 0 0 10px #0ff;
+  mix-blend-mode: screen;
+}
+
+/* Trail */
+.trail {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: fadeOut 0.6s ease-out forwards;
+  z-index: 0;
+}
+
+/* Target */
+#target {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at center, #ff0, #f00);
+  border-radius: 50%;
+  box-shadow: 0 0 20px #f00, 0 0 30px #ff0;
+  z-index: 10;
+}
+
+/* Spark on collision */
+.spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: explode 0.4s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
